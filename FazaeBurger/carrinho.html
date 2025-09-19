@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho de Compras | Fazaê Burger</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Montserrat", sans-serif; }
+    body { background-color: #fff8e7; min-height: 100vh; padding: 0; margin:0; }
+
+    nav { position: fixed; top: 0; width: 100%; z-index: 1000; background-color: #fad21f; }
+    .nav__header { max-width: 1200px; margin: auto; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-left { display: flex; align-items: center; gap: 1rem; }
+    .nav-logo { width: 50px; }
+    .nav-title { font-family: "Alfa Slab One", serif; font-size: 1.5rem; color: #000000; }
+    .nav__menu__btn { font-size: 1.5rem; color: #ffffff; cursor: pointer; display: none; }
+    .nav__links { list-style: none; display: flex; gap: 2rem; }
+    .nav__links li a { color: #000000; font-weight: bold; text-decoration: none; transition: 0.3s; }
+    .nav__links li a:hover { color: #000000; }
+
+    @media (max-width: 768px) {
+      .nav__menu__btn { display: block; }
+      .nav__links { 
+        position: absolute; top: 60px; left: 0; width: 100%; 
+        flex-direction: column; background-color: #fad21f; gap: 1.5rem; padding: 1rem 0; display: none;
+      }
+      .nav__links.open { display: flex; }
+    }
+
+    /* TÍTULO DA PÁGINA */
+    h2.section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      text-align: center;
+      color: #ff9800;
+      text-shadow: 2px 2px #00000022;
+      margin: 6rem 0 1.5rem 0; /* empurrando abaixo da navbar fixa */
+    }
+
+    /* CONTAINER DO CARRINHO */
+    .carrinho-container {
+      max-width: 600px;
+      width: 100%;
+      background-color: #ffffffcc;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      margin-inline: auto;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fffcf3;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item:hover { transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .item img { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; }
+    .item-info { flex: 1; margin-left: 12px; }
+    .item-info p { margin: 2px 0; font-weight: 500; }
+    .item button { background-color: #e53935; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s ease; }
+    .item button:hover { background-color: #c62828; }
+
+    /* BOTÃO FINALIZAR */
+    #finalizar { display: block; margin: 1rem auto; background-color: #43a047; color: white; padding: 12px 20px; border: none; border-radius: 0.8rem; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.15); transition: all 0.3s ease; }
+    #finalizar:hover { background-color: #2e7d32; transform: scale(1.05); }
+    #mensagem { text-align: center; color: #43a047; font-size: 1.1rem; margin-top: 10px; display: none; font-weight: bold; }
+
+    @media (max-width: 480px) {
+      .item img { width: 50px; height: 50px; }
+      h2.section-title { font-size: 1.5rem; }
+      .carrinho-container { padding: 1.5rem; }
+      #finalizar { font-size: 0.9rem; padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <nav>
+    <div class="nav__header">
+      <div class="nav-left">
+        <img src="assets/logo-removebg-preview.png" alt="Logo" class="nav-logo">
+        <span class="nav-title">FAZAÊ BURGER</span>
+      </div>
+      <div class="nav__menu__btn"><i class="ri-menu-line"></i></div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">MENU</a></li>
+        <li><a href="criarhamburger.html">FAÇA SEU HAMBURGER</a></li>
+        <li><a href="Carrinho.html">CARRINHO</a></li>
+        <li><a href="sobreNos.html">SOBRE NÓS</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <h2 class="section-title">🛒 Meu Carrinho</h2>
+
+  <div class="carrinho-container" id="carrinho-container"></div>
+
+  <button id="finalizar">Finalizar Pedido</button>
+  <p id="mensagem">🎉 Pedido finalizado com sucesso! Obrigado por comprar conosco! 🍔</p>
+
+  <script>
+    const menuBtn = document.querySelector(".nav__menu__btn");
+    const navLinks = document.querySelector(".nav__links");
+    menuBtn.addEventListener("click", () => { navLinks.classList.toggle("open"); });
+
+    const container = document.getElementById("carrinho-container");
+    const finalizarBtn = document.getElementById("finalizar");
+    const mensagem = document.getElementById("mensagem");
+
+    function carregarCarrinho() {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      container.innerHTML = "";
+      if (carrinho.length === 0) {
+        container.innerHTML = "<p>Seu carrinho está vazio 🛒</p>";
+        finalizarBtn.style.display = "none";
+        return;
+      }
+      carrinho.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.classList.add("item");
+        div.innerHTML = `
+          <img src="${item.imagem}" alt="${item.nome}">
+          <div class="item-info">
+            <p><strong>${item.nome}</strong></p>
+            <p>${item.calorias}</p>
+          </div>
+          <button onclick="removerItem(${index})">Remover</button>
+        `;
+        container.appendChild(div);
+      });
+      finalizarBtn.style.display = "block";
+    }
+
+    function removerItem(index) {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      carrinho.splice(index, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      carregarCarrinho();
+    }
+
+    finalizarBtn.addEventListener("click", () => {
+      localStorage.removeItem("carrinho");
+      carregarCarrinho();
+      mensagem.style.display = "block";
+    });
+
+    carregarCarrinho();
+  </script>
+
+</body>
+</html>

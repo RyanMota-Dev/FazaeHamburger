@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Nós | Fazaê Burger</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* BASE */
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  background: #fff8e7;
+  color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 2rem;
+  background-color: #fad21f;
+  width: 100%;
+  box-sizing: border-box; /* garante que o padding não quebre a largura */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1001;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-logo { width: 50px; }
+.nav-title {
+  font-family: "Alfa Slab One", serif;
+  font-size: 1.5rem;
+  color: black;
+}
+.nav-right a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  color: black;
+}
+
+/* HEADER */
+.header__container {
+  margin-top: 70px; /* dá espaço para o navbar fixo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-image: url('assets/1600w-Rs7EVOqIM2c.png');
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  position: relative;
+}
+.header__container img {
+  width: 120px;
+  margin-bottom: -40px;
+}
+.header__container h1 {
+  font-family: "Alfa Slab One", serif;
+  color: #ffffff;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px #000000bd;
+}
+
+/* TÍTULO DA SEÇÃO */
+h2.section-title {
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  color: #000000;
+  margin: 2rem 0 1rem 0;
+  text-shadow: 2px 2px #ffd900;
+}
+
+/* CONTEÚDO SOBRE NÓS */
+.about-container {
+  max-width: 900px;
+  margin: 2rem auto 4rem auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+.about-container p {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.team-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.team-card {
+  background-color: #fffcf3;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.team-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.team-card img {
+  width: 100px;
+  border-radius: 50%;
+  margin: 0 auto 1rem auto;
+  display: block;
+}
+.team-card h3 {
+  margin-bottom: 0.5rem;
+}
+.team-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 10px 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+}
+.footer__container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+.footer__col h4 {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+.footer__links { list-style: none; padding: 0; }
+.footer__links li { margin-bottom: 2px; font-size: 0.7rem; }
+.footer__socials i { font-size: 1rem; margin-right: 5px; cursor: pointer; }
+.footer__bar { text-align: center; margin-top: 10px; font-size: 0.7rem; color: #ccc; }
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .nav-right { display: none; }
+  .team-cards { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="assets/logo-removebg-preview.png" alt="Logo" class="nav-logo">
+      <span class="nav-title">FAZAÊ BURGER</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html">MENU</a>
+      <a href="criarhamburger.html">FAÇA SEU HAMBURGER</a>
+      <a href="Carrinho.html">CADASTRO</a>
+      <a href="sobreNos.html">CARRINHO</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HEADER COM LOGO -->
+<div class="header__container">
+  <img src="assets/logo-removebg-preview.png" alt="Logo">
+  <h1>Sobre Nós</h1>
+</div>
+
+<!-- CONTEÚDO SOBRE NÓS -->
+<div class="about-container">
+  <h2 class="section-title">Nossa História</h2>
+  <p>A Fazaê Burger nasceu do amor por hambúrgueres artesanais e a vontade de criar uma experiência única para nossos clientes. Nossa missão é oferecer ingredientes frescos e de qualidade, garantindo sabor e satisfação em cada mordida.</p>
+  <p>Com uma equipe dedicada e apaixonada pelo que faz, buscamos inovar e trazer combinações deliciosas, sempre pensando no seu bem-estar e na melhor experiência gastronômica.</p>
+  <p>A Fazaê Burger nasceu de um sonho simples: criar o hambúrguer perfeito. Não apenas mais um lanche, mas uma experiência memorável, feita com dedicação e os melhores ingredientes. Tudo começou na nossa própria cozinha, onde passávamos horas experimentando, misturando temperos e buscando a combinação ideal de sabores e texturas.
+    Nossa missão sempre foi clara: resgatar a essência do hambúrguer artesanal, aquele que te faz salivar só de pensar.</p>
+  <h2 class="section-title">Nossa Equipe</h2>
+  <div class="team-cards">
+    <div class="team-card">
+      <img src="assets/homem.png" alt="João">
+      <h3>João</h3>
+      <p>Chef Executivo</p>
+    </div>
+    <div class="team-card">
+      <img src="assets/menina.png" alt="Maria">
+      <h3>Maria</h3>
+      <p>Gerente de Operações</p>
+    </div>
+    <div class="team-card">
+      <img src="assets/mulher.png" alt="Carlos">
+      <h3>Carla</h3>
+      <p>Atendimento ao Cliente</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__container section__container">
+    <div class="footer__col">
+      <h4>Fazaê</h4>
+      <ul class="footer__links">
+        <li>Site Institucional</li>
+        <li>Fale Conosco</li>
+        <li>Conta e Segurança</li>
+        <li>Carreiras</li>
+        <li>Entregadores</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Descubra</h4>
+      <ul class="footer__links">
+        <li>Cadastre seu Restaurante ou Mercado</li>
+        <li>Fazaê Shop</li>
+        <li>Fazaê Empresas</li>
+        <li>Blog Fazaê Empresas</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Social</h4>
+      <div class="footer__socials">
+        <i class="ri-facebook-fill"></i>
+        <i class="ri-twitter-fill"></i>
+        <i class="ri-youtube-fill"></i>
+        <i class="ri-instagram-line"></i>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bar">
+    Copyright 2024 © Fazaê. Todos os direitos reservados.
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte seu Hambúrguer | Burger House</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* BASE */
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  background: #fff8e7;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  width: 100%;
+  background-color: #fad21f;
+  color: #fff;
+  padding: 10px 0;
+}
+header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+header nav a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* TOPO COM LOGO */
+.header__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-image: url('assets/1600w-Rs7EVOqIM2c.png');
+  background-size: cover;
+  background-position: center;
+  height: 250px;
+  position: relative;
+}
+.header__container img {
+  width: 120px;
+  margin-bottom: -40px;
+}
+.header__container h1 {
+  font-family: "Alfa Slab One", serif;
+  color: #ffffff;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px #000000bd;
+}
+
+/* TÍTULO DA PÁGINA */
+h2.section-title {
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  color: #000000;
+  margin: 2rem 0 1rem 0;
+  text-shadow: 2px 2px #ffd900;
+}
+
+/* CONTAINER DE CARDS */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* CARD DE INGREDIENTE */
+.card {
+  background-color: #fffcf3;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+.card button {
+  padding: 0.6rem 1.5rem;
+  font-weight: bold;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffc135, #ff9800);
+  border: none;
+  color: #222;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.card button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #ffb800, #ff7b00);
+}
+
+/* LISTA DE INGREDIENTES SELECIONADOS */
+.lista-container {
+  max-width: 420px;
+  margin: 3rem auto;
+  background-color: #fff3e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.lista-container h2 {
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.7rem;
+  color: #ff9800;
+  margin-bottom: 1rem;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  background-color: #fff8e7;
+  margin-bottom: 0.7rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ffde7b;
+  font-weight: 500;
+}
+.remove-btn {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.remove-btn:hover {
+  background-color: #c62828;
+}
+
+/* BOTÕES DE AÇÃO */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  justify-content: center;
+}
+.action-buttons button {
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+}
+#montarBtn { background-color: #43a047; color: white; }
+#montarBtn:hover { background-color: #2e7d32; }
+#finalizarBtn { background-color: #ff9800; color: white; }
+#finalizarBtn:hover { background-color: #e68900; }
+
+/* IMAGEM DO HAMBÚRGUER */
+#hamburguer-img {
+  display: none;
+  margin-top: 20px;
+  width: 250px;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.5s ease;
+}
+#hamburguer-img.mostrar {
+  display: block;
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  border-radius: 12px;
+}
+
+/* CALORIAS */
+#calorias {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ... (Seu código CSS anterior) ... */
+
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 10px 0; /* Padding ainda menor */
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem; /* Fonte geral menor */
+}
+
+.footer__container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer__col h4 {
+  margin-bottom: 5px; /* Espaço mínimo abaixo do título */
+  font-size: 0.9rem; /* Título um pouco menor */
+}
+
+.footer__links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer__links li {
+  margin-bottom: 2px; /* Espaço mínimo entre os links */
+  background-color: transparent;
+  color: #fff;
+  font-size: 0.7rem; /* Fonte dos links ainda menor */
+}
+
+.footer__socials i {
+  font-size: 1rem; /* Ícones menores */
+  margin-right: 5px; /* Espaço menor entre os ícones */
+  cursor: pointer;
+}
+
+.footer__bar {
+  text-align: center;
+  margin-top: 10px; /* Espaço menor acima do texto de direitos autorais */
+  font-size: 0.7rem; /* Texto de direitos autorais menor */
+  color: #ccc;
+}
+/* ... (Seu código CSS para responsividade e outras seções) ... */
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+  .container { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+  .card h3 { font-size: 1rem; }
+  .card button { padding: 0.5rem 1rem; font-size: 0.9rem; }
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 2rem;
+  background-color: #fad21f;
+}
+.card .nome-ingrediente {
+  margin-bottom: 1rem;
+}
+.card .calorias-item {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-logo { width: 50px; }
+.nav-title {
+  font-family: "Alfa Slab One", serif;
+  font-size: 1.5rem;
+  color: black;
+}
+.nav-right a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  color: black;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .nav-right { display: none; }
+}
+
+/* NOTIFICAÇÃO PERSONALIZADA */
+.mensagem-carrinho {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #fad21f;
+  color: #000;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  font-weight: bold;
+  display: none;
+  z-index: 1000;
+  animation: slideIn 0.5s ease forwards;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- MENSAGEM -->
+<div id="mensagem-carrinho" class="mensagem-carrinho"></div>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="assets/logo-removebg-preview.png" alt="Logo" class="nav-logo">
+      <span class="nav-title">FAZAÊ BURGER</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html">MENU</a>
+      <a href="criarhamburger.html">FAÇA SEU HAMBURGER</a>
+      <a href="carrinho.html">CARRINHO</a>
+      <a href="sobreNos.html">SOBRE NÓS</a>
+    </div>
+  </nav>
+</header>
+
+<!-- TOPO COM LOGO -->
+<div class="header__container">
+  <img src="assets/logo-removebg-preview.png" alt="Logo">
+  <h1>FAZAÊ BURGER</h1>
+</div>
+
+<h2 class="section-title">Monte o SEU Hambúrguer </h2>
+
+<!-- CARDS DE INGREDIENTES -->
+<div class="container">
+  <div class="card"><div class="nome-ingrediente"><h3>🍞 Pão Hambúrguer</h3><p class="calorias-item">150 kcal</p></div><button onclick="adicionarItem('Pão Hambúrguer',150)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🥩 Carne Animal</h3><p class="calorias-item">300 kcal</p></div><button onclick="adicionarItem('Carne Animal',300)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🌱 Carne Vegetal</h3><p class="calorias-item">250 kcal</p></div><button onclick="adicionarItem('Carne Vegetal',250)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🧅 Cebola</h3><p class="calorias-item">20 kcal</p></div><button onclick="adicionarItem('Cebola',20)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🧀 Queijo Branco</h3><p class="calorias-item">80 kcal</p></div><button onclick="adicionarItem('Queijo Branco',80)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🧀 Queijo Prato</h3><p class="calorias-item">90 kcal</p></div><button onclick="adicionarItem('Queijo Prato',90)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🧀 Queijo Cheddar</h3><p class="calorias-item">100 kcal</p></div><button onclick="adicionarItem('Queijo Cheddar',100)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🥓 Bacon</h3><p class="calorias-item">120 kcal</p></div><button onclick="adicionarItem('Bacon',120)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🐟 Peixe</h3><p class="calorias-item">180 kcal</p></div><button onclick="adicionarItem('Peixe',180)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🍗 Frango</h3><p class="calorias-item">220 kcal</p></div><button onclick="adicionarItem('Frango',220)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🥚 Ovo</h3><p class="calorias-item">70 kcal</p></div><button onclick="adicionarItem('Ovo',70)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🥫 Maionese</h3><p class="calorias-item">50 kcal</p></div><button onclick="adicionarItem('Maionese',50)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🍅 Ketchup</h3><p class="calorias-item">40 kcal</p></div><button onclick="adicionarItem('Ketchup',40)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🧄 Alho</h3><p class="calorias-item">10 kcal</p></div><button onclick="adicionarItem('Alho',10)">Adicionar</button></div>
+  <div class="card"><div class="nome-ingrediente"><h3>🥒 Picles</h3><p class="calorias-item">15 kcal</p></div><button onclick="adicionarItem('Picles',15)">Adicionar</button></div>
+</div>
+
+<!-- LISTA DE INGREDIENTES -->
+<div class="lista-container">
+  <h2>Itens Selecionados</h2>
+  <ul id="lista"></ul>
+  <p id="calorias">Total de Calorias: 0 kcal</p>
+
+  <div class="action-buttons">
+    <button id="montarBtn" onclick="montarHamburguer()">🍔 Montar Hambúrguer</button>
+    <button id="finalizarBtn" onclick="finalizarPedido()">✅ Finalizar Pedido</button>
+  </div>
+
+  <img id="hamburguer-img" src="https://pngimg.com/uploads/burger_sandwich/burger_sandwich_PNG4135.png" alt="Hambúrguer Montado">
+</div>
+
+<footer class="footer">
+  <div class="footer__container section__container">
+    <div class="footer__col">
+      <h4>Fazaê</h4>
+      <ul class="footer__links">
+        <li>Site Institucional</li>
+        <li>Fale Conosco</li>
+        <li>Conta e Segurança</li>
+        <li>Carreiras</li>
+        <li>Entregadores</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Descubra</h4>
+      <ul class="footer__links">
+        <li>Cadastre seu Restaurante ou Mercado</li>
+        <li>Fazaê Shop</li>
+        <li>Fazaê Empresas</li>
+        <li>Blog Fazaê Empresas</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Social</h4>
+      <div class="footer__socials">
+        <i class="ri-facebook-fill"></i>
+        <i class="ri-twitter-fill"></i>
+        <i class="ri-youtube-fill"></i>
+        <i class="ri-instagram-line"></i>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bar">
+    Copyright 2024 © Fazaê. Todos os direitos reservados.
+  </div>
+</footer>
+<script>
+let totalCalorias = 0;
+let ingredientesSelecionados = [];
+
+function adicionarItem(item, calorias) {
+    const lista = document.getElementById("lista");
+    const li = document.createElement("li");
+    li.textContent = item;
+
+    const btnRemover = document.createElement("button");
+    btnRemover.textContent = "X";
+    btnRemover.classList.add("remove-btn");
+    btnRemover.onclick = function() { 
+        lista.removeChild(li); 
+        totalCalorias -= calorias;
+        ingredientesSelecionados = ingredientesSelecionados.filter(i => i !== item);
+        atualizarCalorias();
+    };
+
+    li.appendChild(btnRemover);
+    lista.appendChild(li);
+
+    totalCalorias += calorias;
+    ingredientesSelecionados.push(item);
+    atualizarCalorias();
+
+    mostrarMensagem(`🍔 ${item} (${calorias} kcal) adicionado ao hambúrguer!`);
+}
+
+function atualizarCalorias() {
+    document.getElementById("calorias").textContent = "Total de Calorias: " + totalCalorias + " kcal";
+}
+
+function montarHamburguer() {
+    const img = document.getElementById("hamburguer-img");
+    img.classList.add("mostrar");
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function finalizarPedido() {
+    if (totalCalorias === 0) {
+        mostrarMensagem("😅 Você ainda não selecionou nenhum ingrediente!");
+        return;
+    }
+
+    const hamburguerMontado = {
+        nome: "Hambúrguer Personalizado",
+        ingredientes: [...ingredientesSelecionados],
+        calorias: totalCalorias,
+        imagem: "https://pngimg.com/uploads/burger_sandwich/burger_sandwich_PNG4135.png"
+    };
+
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    carrinho.push(hamburguerMontado);
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+    mostrarMensagem("🍔 Pedido finalizado! Hambúrguer adicionado ao carrinho!");
+
+    ingredientesSelecionados = [];
+    totalCalorias = 0;
+    document.getElementById("lista").innerHTML = "";
+    atualizarCalorias();
+    document.getElementById("hamburguer-img").classList.remove("mostrar");
+}
+
+// FUNÇÃO PARA EXIBIR A MENSAGEM
+function mostrarMensagem(texto) {
+    const mensagem = document.getElementById("mensagem-carrinho");
+    mensagem.textContent = texto;
+    mensagem.style.display = "block";
+    setTimeout(() => {
+        mensagem.style.display = "none";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

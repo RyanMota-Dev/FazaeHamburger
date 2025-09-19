@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Web Design Mastery | Burger House</title>
+    <style>
+      /* NOTIFICAÇÃO PERSONALIZADA */
+      .mensagem-carrinho {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #fad21f;
+        color: #000;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        font-weight: bold;
+        display: none;
+        z-index: 1000;
+        animation: slideIn 0.5s ease forwards;
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MENSAGEM -->
+    <div id="mensagem-carrinho" class="mensagem-carrinho"></div>
+
+    <header class="header">
+      <nav>
+        <div id="welcome-msg" class="welcome-msg"></div>
+
+        <ul class="nav__links" id="nav-links">
+          <li><a href="index.html">MENU</a></li>
+          <li><a href="criarhamburger.html">FAÇA SEU HAMBURGER</a></li>
+          <li><a href="Carrinho.html">CARRINHO</a></li>
+          <li><a href="carrinho.html">SOBRE NÓS</a></li>
+        </ul>
+      </nav>
+      <div class="section__container header__container" id="home">
+        <div class="header__image">
+          <img src="assets/logo-removebg-preview.png" alt="header" />
+        </div>
+        <div class="header__content">
+          <h1>FAZAÊ<br /><span>BURGER</span></h1>
+        </div>
+      </div>
+    </header>
+
+    <section class="section__container order__container" id="menu">
+      <h3>Hambúrgueres</h3>
+      <h2 class="section__header">Hambúrgueres Tradicionais</h2>
+      <p class="section__description">
+        Uma homenagem aos clássicos que nunca saem de moda. 
+        A nossa seleção de bifes de carne bovina, preparados com mestria, oferece a experiência original, rica e suculenta que todos adoramos. Simples, direto e delicioso.
+      </p>
+      
+      <div class="order__grid">
+        <div class="order__card">
+          <img src="assets/order-1.png" alt="order" />
+          <h4>Fazaê Tradicional</h4>
+          <p>Calorias: 450 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="hamburgerTradicional.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-2.png" alt="order" />
+          <h4>Fazaê Queijo</h4>
+          <p>Calorias: 380 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-3.png" alt="order" />
+          <h4>Fazaê Bacon</h4>
+          <p>Calorias: 520 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-1.png" alt="order" />
+          <h4>Fazaê Frango</h4>
+          <p>Calorias: 450 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+      </div>
+
+      <hr> 
+      <h2 class="section__header">Hambúrgueres Vegetarianos</h2>
+      <p class="section__description">
+        Para os que buscam uma alternativa deliciosa. A nossa linha vegetariana celebra os sabores da horta, com receitas criativas e cheias de personalidade. Descubra a surpresa em cada mordida e deixe-se levar pela uma experiência.
+      </p>
+      <div class="order__grid">
+        <div class="order__card">
+          <img src="assets/order-1.png" alt="order" />
+          <h4> Tradicional (Sintético)</h4>
+          <p>Calorias: 450 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-2.png" alt="order" />
+          <h4>X-Frango (Sintético)</h4>
+          <p>Calorias: 380 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-3.png" alt="order" />
+          <h4>X-Bacon (Sintético)</h4>
+          <p>Calorias: 520 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/order-1.png" alt="order" />
+          <h4> X-Salada</h4>
+          <p>Calorias: 450 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+      </div>
+
+      <hr> 
+      <h3>Sobremesas</h3>
+      <h2 class="section__header">Sobremesas</h2>
+      <p class="section__description">
+        A vida é mais doce com sobremesa. Descubra as nossas criações, perfeitas para satisfazer qualquer desejo. Feitas para partilhar ou desfrutar a solo, elas são o complemento ideal para a sua refeição.
+      </p>
+      <div class="order__grid">
+        <div class="order__card">
+          <img src="assets/tortaDePessego.png" alt="order" />
+          <h4>Torta de Pêssego</h4>
+          <p>Calorias: 300 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/pudim.png" alt="order" />
+          <h4>Pudim de Leite</h4>
+          <p>Calorias: 250 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="pudim.html">Saiba mais</a>
+          </p>
+        </div>
+        <div class="order__card">
+          <img src="assets/rosquinha.png" alt="order" />
+          <h4>Rosquinha</h4>
+          <p>Calorias: 220 kcal</p>
+          <button class="btn_veg">PEDIR</button>
+          <p class="redirect_text">
+            <a href="paginaDoPrimeiroHamburguer.html">Saiba mais</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__container section__container">
+        <div class="footer__col">
+          <h4>Fazaê</h4>
+          <ul class="footer__links">
+            <li>Site Institucional</li>
+            <li>Fale Conosco</li>
+            <li>Conta e Segurança</li>
+            <li>Carreiras</li>
+            <li>Entregadores</li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Descubra</h4>
+          <ul class="footer__links">
+            <li>Cadastre seu Restaurante ou Mercado</li>
+            <li>Fazaê Shop</li>
+            <li>Fazaê Empresas</li>
+            <li>Blog Fazaê Empresas</li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Social</h4>
+          <div class="footer__socials">
+            <i class="ri-facebook-fill"></i>
+            <i class="ri-twitter-fill"></i>
+            <i class="ri-youtube-fill"></i>
+            <i class="ri-instagram-line"></i>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright 2024 © Fazaê. Todos os direitos reservados.
+      </div>
+    </footer>
+
+    <script>
+      // Seleciona todos os botões "PEDIR"
+      document.querySelectorAll(".btn_veg").forEach(button => {
+        button.addEventListener("click", function() {
+          const card = this.closest(".order__card");
+          const nome = card.querySelector("h4").textContent;
+          const imagem = card.querySelector("img").src;
+          const calorias = card.querySelector("p").textContent;
+
+          // Pega os itens atuais do carrinho
+          let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+          // Adiciona o novo item
+          carrinho.push({ nome, imagem, calorias });
+
+          // Salva novamente no localStorage
+          localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+          // Mostra notificação personalizada
+          mostrarMensagem(`🍔 ${nome} (${calorias}) foi adicionado ao carrinho!`);
+        });
+      });
+
+      // Função para exibir mensagem personalizada
+      function mostrarMensagem(texto) {
+          const mensagem = document.getElementById("mensagem-carrinho");
+          mensagem.textContent = texto;
+          mensagem.style.display = "block";
+          // Animação de entrada
+          mensagem.classList.remove("slideIn");
+          void mensagem.offsetWidth; // trigger reflow
+          mensagem.classList.add("slideIn");
+
+          // Oculta depois de 3 segundos
+          setTimeout(() => {
+              mensagem.style.display = "none";
+          }, 3000);
+      }
+    </script>
+  </body>
+</html>
